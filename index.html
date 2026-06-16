@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Básica</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .calculadora { border: 1px solid #ccc; padding: 20px; width: 300px; border-radius: 10px; }
+        input, button { margin: 5px 0; padding: 10px; width: 100%; box-sizing: border-box; }
+        .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .navegacion { margin-top: 20px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <h2>Calculadora</h2>
+        <label>Número 1 (o base para factorial):</label>
+        <input type="number" id="num1" placeholder="Ingresa el primer número">
+        
+        <label>Número 2:</label>
+        <input type="number" id="num2" placeholder="Ingresa el segundo número">
+
+        <div class="botones">
+            <button onclick="calcular('suma')">Sumar (+)</button>
+            <button onclick="calcular('resta')">Restar (-)</button>
+            <button onclick="calcular('multiplicacion')">Multiplicar (*)</button>
+            <button onclick="calcular('division')">Dividir (/)</button>
+            <button onclick="calcular('potencia')">Potencia (^)</button>
+            <button onclick="calcularFactorial()">Factorial (!)</button>
+        </div>
+
+        <h3 id="resultado">Resultado: </h3>
+
+        <button class="navegacion" onclick="window.location.href='edad.html'">Ir a Calcular Edad</button>
+    </div>
+
+    <script>
+        // Función flecha moderna para obtener valores y reutilizar código [cite: 79]
+        const obtenerValores = () => {
+            let n1 = parseFloat(document.getElementById('num1').value);
+            let n2 = parseFloat(document.getElementById('num2').value);
+            return { n1, n2 };
+        };
+
+        // Función tradicional para mostrar el resultado modificando el DOM [cite: 76, 93]
+        function mostrarResultado(valor) {
+            document.getElementById('resultado').innerText = "Resultado: " + valor;
+        }
+
+        // Función principal que usa condicionales if/else para tomar decisiones [cite: 63]
+        function calcular(operacion) {
+            let { n1, n2 } = obtenerValores();
+            
+            // Verificación de campos vacíos [cite: 101]
+            if (isNaN(n1) || (isNaN(n2) && operacion !== 'factorial')) {
+                alert("Por favor, ingresa los números correctamente.");
+                return;
+            }
+
+            let res = 0;
+            if (operacion === 'suma') {
+                res = n1 + n2;
+            } else if (operacion === 'resta') {
+                res = n1 - n2;
+            } else if (operacion === 'multiplicacion') {
+                res = n1 * n2;
+            } else if (operacion === 'division') {
+                if (n2 === 0) {
+                    alert("No se puede dividir por cero.");
+                    return;
+                }
+                res = n1 / n2;
+            } else if (operacion === 'potencia') {
+                res = Math.pow(n1, n2);
+            }
+            
+            mostrarResultado(res);
+        }
+
+        // Bucle for para calcular el factorial repitiendo acciones [cite: 69]
+        function calcularFactorial() {
+            let { n1 } = obtenerValores();
+            if (isNaN(n1) || n1 < 0) {
+                alert("Ingresa un número entero positivo en el Número 1.");
+                return;
+            }
+            
+            let factorial = 1; // Usamos let porque es una variable modificable [cite: 50]
+            for (let i = 1; i <= n1; i++) {
+                factorial *= i;
+            }
+            mostrarResultado(factorial);
+        }
+    </script>
+</body>
+</html>

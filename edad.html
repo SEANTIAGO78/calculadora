@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcular Edad</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .contenedor { border: 1px solid #ccc; padding: 20px; width: 300px; border-radius: 10px; }
+        input, button { margin: 10px 0; padding: 10px; width: 100%; box-sizing: border-box; }
+        .volver { background-color: #6c757d; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Cálculo de Edad</h2>
+        <label>Ingresa tu fecha de nacimiento:</label>
+        <input type="date" id="fechaNacimiento">
+
+        <button onclick="calcularEdad()">Calcular mi edad</button>
+        
+        <h3 id="resultadoEdad">Tu edad es: </h3>
+
+        <button class="volver" onclick="window.location.href='index.html'">Volver a la Calculadora</button>
+    </div>
+
+    <script>
+        function calcularEdad() {
+            // Obtenemos el valor del input usando el DOM [cite: 86, 91]
+            let fechaIngresada = document.getElementById('fechaNacimiento').value;
+            
+            // Validación para evitar envíos vacíos [cite: 31]
+            if (fechaIngresada === "") {
+                alert("La fecha de nacimiento es obligatoria");
+                return;
+            }
+
+            let nacimiento = new Date(fechaIngresada);
+            let hoy = new Date();
+            
+            // Cálculo inicial de años
+            let edad = hoy.getFullYear() - nacimiento.getFullYear();
+            let diferenciaMeses = hoy.getMonth() - nacimiento.getMonth();
+            
+            // Ajuste si el cumpleaños no ha ocurrido aún este año usando condicionales [cite: 63]
+            if (diferenciaMeses < 0 || (diferenciaMeses === 0 && hoy.getDate() < nacimiento.getDate())) {
+                edad--;
+            }
+
+            // Actualización del texto en pantalla [cite: 88]
+            document.getElementById('resultadoEdad').innerText = "Tu edad es: " + edad + " años";
+        }
+    </script>
+</body>
+</html>
